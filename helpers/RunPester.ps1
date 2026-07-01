@@ -57,7 +57,7 @@ $overrides = @{
 }
 $config = New-PesterConfiguration -Hashtable $overrides
 $result = Invoke-Pester -Configuration $config -ErrorAction Continue
-$errorCount = $result.FailedCount
+$errorCount = $result.FailedCount + $result.FailedBlocksCount + $result.FailedContainersCount
 
 # Handle the Pester test result
 foreach ($r in $result.TestResult) {
